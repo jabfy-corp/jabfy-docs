@@ -2,7 +2,7 @@
 
 | Statut | Date | Auteurs | Veille liée |
 |---|---|---|---|
-| Accepté (consigné a posteriori) | 27/10/2026 | Équipe | — |
+| Remplacé par [ADR-0011](0011-tauri-remplace-electron.md) | 27/10/2026 | Équipe | — |
 
 ## Contexte
 

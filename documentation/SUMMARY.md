@@ -48,6 +48,7 @@
   * [0008 — faster-whisper pour la reconnaissance vocale](architecture/adr/0008-faster-whisper.md)
   * [0009 — Kokoro-82M pour la synthèse vocale](architecture/adr/0009-kokoro-tts.md)
   * [0010 — Un site de documentation unique](architecture/adr/0010-documentation-agregee.md)
+  * [0011 — Tauri remplace Electron pour le client desktop](architecture/adr/0011-tauri-remplace-electron.md)
 
 ## Composants
 
