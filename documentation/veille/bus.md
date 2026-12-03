@@ -29,7 +29,7 @@
 
 * **Core embarque maintenant le bus** ([core#13](https://github.com/jabfy-corp/jabfy-core/pull/13)) : il faut des versions taguées du bus pour que Core et Deploy figent une version précise. Aucune n'existe encore.
 * **La mesure a trouvé une fuite de mémoire.** Pour ignorer les doublons, le bus garde l'identifiant de chaque message, sans jamais le purger : environ 10 Mo par jour à un message par seconde ([Performance du bus](../performance/bus.md)). Correction : limiter la mémoire des doublons à une fenêtre (nombre de messages ou durée).
-* **Matter est l'étape suivante**, car il est conçu pour fonctionner en local. Un adapter expérimental existe sur une branche, comme OPC UA et la présence Bluetooth.
+* **Matter est l'étape suivante**, car il est conçu pour fonctionner en local. Un adapter expérimental existe sur une branche (`feat/matter-adapter`), avec ses tests.
 
 ## Sources
 
