@@ -36,21 +36,22 @@ Champs obligatoires : `bus_version`, `message_id`, `timestamp`, `message_type`, 
 * Supprimer, renommer ou rendre obligatoire un champ : version majeure, nouveau fichier `bus-message-2.0.json`, ADR obligatoire.
 * Les deux versions coexistent tant qu'un composant consomme encore l'ancienne.
 
-## L'API de Core : trois versions à réconcilier
+## L'API de Core : deux chemins à réconcilier
 
-Le contrat entre Core et ses appelants n'est pas encore stabilisé. Selon la branche :
+Depuis core#13 (23/11/2026), `main` expose deux chemins pour l'IA. Le contrat cible reste à figer ([core#20](https://github.com/jabfy-corp/jabfy-core/issues/20)).
 
-| Branche de jabfy-core                     | Route                                                                | Utilisée par                                       |
-| ----------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------- |
-| `main`                                    | `POST /act` : situation + état des appareils → proposition vérifiée  | Clients (prévu)                                    |
-| `core-3-publish-container-image` (V0.0.1) | `POST /simulation/propose`                                           | Panneau IA de jabfy-simulation (`/api/ai/propose`) |
-| `core-12-bus-integration`                 | `POST /prompt`, `GET /prompts/{id}` : exécution suivie, bus embarqué | Panneau IA de jabfy-simulation (`/api/ai/prompt`)  |
+| Route sur `main` | Ce qu'elle fait | Utilisée par |
+| --- | --- | --- |
+| `POST /prompt`, `GET /prompts/{id}` | Core transforme la demande en commandes publiées sur le bus, vérifiées puis exécutées ; l'exécution se suit étape par étape | Panneau IA de jabfy-simulation (`/api/ai/prompt`), jabfy-desktop |
+| `POST /simulation/propose`, `GET /simulation/home` | Core propose ; la simulation applique après un clic | Panneau IA de jabfy-simulation (`/api/ai/propose`) |
+| `POST /act` | N'est plus actif depuis core#13 | — |
 
-**Décision à prendre** : choisir le contrat cible, le documenter en OpenAPI, puis aligner la simulation et les clients dessus.
+**Décision à prendre** : garder `/prompt` seul ou aussi `/simulation/propose`, le documenter en OpenAPI, puis aligner la simulation, jabfy-stt et les clients dessus.
 
 ## À mettre en place
 
 * [ ] Choisir et figer l'API de Core (voir ci-dessus), puis publier son OpenAPI dans la doc.
 * [ ] Générer la doc de référence des messages du bus à partir de `schemas/`, en CI.
 * [ ] Valider en CI les exemples de messages contre le schéma (`jabfy-bus validate`).
-* [ ] Fusionner la bibliothèque jabfy-guard sur `main` et documenter son API.
+* [x] Fusionner la bibliothèque jabfy-guard sur `main` (guard#5, 23/11/2026).
+* [ ] Documenter l'API de jabfy-guard.

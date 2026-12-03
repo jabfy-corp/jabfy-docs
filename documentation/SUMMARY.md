@@ -49,6 +49,8 @@
   * [0009 — Kokoro-82M pour la synthèse vocale](architecture/adr/0009-kokoro-tts.md)
   * [0010 — Un site de documentation unique](architecture/adr/0010-documentation-agregee.md)
   * [0011 — Tauri remplace Electron pour le client desktop](architecture/adr/0011-tauri-remplace-electron.md)
+  * [0012 — Le bus et Guard tournent dans Core](architecture/adr/0012-bus-et-guard-dans-core.md)
+  * [0013 — openWakeWord pour le mot d'activation](architecture/adr/0013-mot-d-activation.md)
 
 ## Composants
 
@@ -254,7 +256,7 @@
 
 * [Suivi du projet](suivi/suivi/README.md)
   * [Modèle de RDV](suivi/suivi/modele-rdv.md)
-* [RDV de décembre 2026](suivi/2026-12.md)
+* [RDV du 10/12/2026](suivi/2026-12-10.md)
 * [RDV du 19/11/2026](suivi/2026-11-19.md)
 * [RDV du 29/10/2026](suivi/2026-10-29.md)
 * [RDV du 16/10/2026](suivi/2026-10-16.md)

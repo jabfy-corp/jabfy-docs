@@ -27,7 +27,7 @@
 * **Sorties structurées.** Ollama et llama.cpp peuvent imposer un schéma JSON à la génération. Le JSON est alors toujours valide et ne cite que des appareils connus. Cela ne rend pas la compréhension meilleure ([LLM local](etudes/llm-local.md)).
 * **Le vérificateur actuel ne suffit pas.** Il ne contrôle que les noms d'appareils et les booléens : l'action non demandée de la mesure serait passée. D'où la priorité donnée à jabfy-guard.
 * **Direction du 17/11 : un orchestrateur et des spécialistes.** Core appelle la voix, la synthèse et plus tard la vision comme des outils, avec un point d'accès au modèle par rôle. À surveiller : l'appel d'outils natif des moteurs locaux, et le [Model Context Protocol](https://modelcontextprotocol.io/) comme format standard pour décrire ces outils.
-* **Le contrat d'API n'est pas figé** : `/act` et `/prompt` coexistent sur `main`. Le figer et publier sa description OpenAPI est la première étape du pipeline vocal ([core#20](https://github.com/jabfy-corp/jabfy-core/issues/20)).
+* **Le contrat d'API n'est pas figé** : `/act` n'est plus actif depuis core#13, et deux chemins coexistent sur `main`, `/prompt` (Core agit par le bus) et `/simulation/propose` (Core propose, la simulation applique). Le figer et publier sa description OpenAPI est la première étape du pipeline vocal ([core#20](https://github.com/jabfy-corp/jabfy-core/issues/20)).
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 | Statut | Date | Auteurs | Veille liée |
 |---|---|---|---|
-| Accepté pour la V0.0.1 (consigné a posteriori) ; à réexaminer | 27/10/2026 | Équipe | — |
+| Remplacé par [ADR-0012](0012-bus-et-guard-dans-core.md) le 03/12/2026 | 27/10/2026 | Équipe | — |
 
 ## Contexte
 

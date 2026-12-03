@@ -13,7 +13,7 @@ Un fichier par RDV, nommé `AAAA-MM-JJ.md`, créé à partir du [modèle](modele
 
 | Date       | Compte-rendu                               | Points clés                                                                                                       |
 | ---------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| 9, 10 ou 11/12/2026 | [RDV de suivi](../2026-12.md) (préparé) | Bus et Guard dans Core, V1 déployée, desktop en Tauri ; contrat d'API de Core et répartition du pipeline vocal à trancher |
+| 10/12/2026 | [RDV de suivi](../2026-12-10.md) (préparé) | Bus et Guard dans Core, V1 déployée, desktop en Tauri ; contrat d'API de Core et répartition du pipeline vocal à trancher |
 | 19/11/2026 | [RDV de suivi](../2026-11-19.md) (préparé) | Roadmap à 3 mois et direction orchestrateur ; emplacement du bus, rôles et format de la veille à trancher         |
 | 29/10/2026 | [RDV de suivi](../2026-10-29.md)           | Retours du mentor : Guard prioritaire, release et fuite de mémoire du bus, tests de déploiement, doc plus concise |
 | 16/10/2026 | [RDV de suivi](../2026-10-16.md)           | Choix des objectifs 1, 2, A et D ; grandes étapes et suivi à préparer                                             |

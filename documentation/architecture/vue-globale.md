@@ -72,42 +72,47 @@ flowchart LR
 
 La V0.0.1 est une **maison virtuelle pilotée par l'IA**, lancée en une commande par jabfy-deploy. Elle diffère de la cible sur trois points :
 
-* **Bus et Guard sont embarqués** dans le processus de la simulation, comme bibliothèques ([ADR-0006](adr/0006-bus-et-guard-embarques.md)) ;
+* **Bus et Guard tournent dans Core**, comme bibliothèques, depuis le 23/11/2026 ([ADR-0012](adr/0012-bus-et-guard-dans-core.md)). La simulation garde sa propre instance pour les commandes manuelles de l'interface 3D ;
 * **la demande est tapée au clavier** dans l'interface 3D : la voix n'est pas encore branchée ;
-* **rien n'est exécuté sans clic** : l'utilisateur voit la proposition et clique sur « Appliquer ».
+* **deux chemins pour l'IA** : soit Core propose et l'utilisateur clique sur « Appliquer » (`/simulation/propose`), soit Core agit lui-même par le bus, après vérification (`/prompt`).
 
 ```mermaid
 flowchart LR
   browser([Navigateur<br/>127.0.0.1:8080])
   subgraph simc[conteneur jabfy-sim]
     ui[Interface 3D et panneau IA]
-    busg[jabfy-bus + jabfy-guard<br/>embarqués]
+    busg[jabfy-bus + jabfy-guard<br/>commandes manuelles]
   end
-  core[conteneur core<br/>jabfy-core]
+  subgraph corec[conteneur core]
+    core[jabfy-core]
+    busc[jabfy-bus + jabfy-guard<br/>commandes de l'IA]
+  end
   ollama[(conteneur ollama<br/>qwen2.5:1.5b)]
   mqtt[(conteneur mosquitto)]
 
   browser --> ui
-  ui -->|demande de proposition| core
+  ui -->|demande : /prompt ou /simulation/propose| core
   core -->|inventaire de la maison| ui
   core -->|API compatible OpenAI| ollama
-  ui -->|« Appliquer »| busg
+  core --> busc
+  ui -->|clic sur un appareil, « Appliquer »| busg
+  busc <-->|MQTT, format Zigbee2MQTT| mqtt
   busg <-->|MQTT, format Zigbee2MQTT| mqtt
 ```
 
 ### État de convergence vers `main`
 
-La V0.0.1 se lance à partir de branches compatibles, listées dans la doc de jabfy-deploy. Leur fusion sur `main` est le chantier principal de la phase suivante.
+Depuis le 24/11/2026, tout est sur `main`, et jabfy-deploy lance la pile à partir de commits figés (`sources.lock.json`).
 
-| Repo             | Branche V0.0.1                            | Sur `main` ?                                    |
-| ---------------- | ----------------------------------------- | ----------------------------------------------- |
-| jabfy-bus        | `bus-2-publish-container-image`           | ✅ Fusionnée (PR #3 et #6)                       |
-| jabfy-core       | `core-3-publish-container-image`          | ❌ `main` expose seulement `POST /act`           |
-| jabfy-guard      | `guard-4-v001-deployment`                 | ❌ `main` ne contient pas encore la bibliothèque |
-| jabfy-simulation | `sim-2-v001-deployment`                   | ❌                                               |
-| jabfy-deploy     | `deploy-1-bootstrap-container-deployment` | ❌                                               |
+| Repo             | Sur `main`                                                           |
+| ---------------- | -------------------------------------------------------------------- |
+| jabfy-bus        | ✅ V0.0.1 (PR #3 et #6, 26/10)                                        |
+| jabfy-core       | ✅ Bus et Guard embarqués, image Docker publiée (core#13 et #4, 23/11) |
+| jabfy-guard      | ✅ Bibliothèque et intégration V0.0.1 (guard#5, 23/11)                 |
+| jabfy-simulation | ✅ V0.0.1 (branche `sim-2` entièrement dans `main`)                    |
+| jabfy-deploy     | ✅ V1 à versions figées (deploy#6, 24/11)                              |
 
-En parallèle, la branche `core-12-bus-integration` explore une autre option : **embarquer le bus dans Core** plutôt que dans la simulation. Les deux lignes doivent être réconciliées par une décision d'équipe, à consigner dans un ADR.
+Le choix entre les deux lignes d'intégration est fait : le bus et Guard tournent dans Core ([ADR-0012](adr/0012-bus-et-guard-dans-core.md)).
 
 ## Niveau 3 — Composants
 
