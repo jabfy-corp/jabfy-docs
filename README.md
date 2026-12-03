@@ -15,4 +15,4 @@ Source du site de documentation de Jabfy, publié avec GitBook Git Sync.
 | [`scripts/sync_composants.py`](scripts/sync_composants.py) | Script de recopie, lancé par `.github/workflows/sync-composants.yml` |
 | `gitbook-docs.yaml` | Structure du site GitBook, écrite par GitBook |
 
-Pour contribuer : [documentation/contribuer/README.md](documentation/contribuer/README.md).
+Pour contribuer : [documentation/contribuer/contribuer.md](documentation/contribuer/contribuer.md).
