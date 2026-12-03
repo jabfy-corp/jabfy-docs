@@ -14,9 +14,9 @@ Transformer une demande en français et l'état des appareils en une **propositi
 
 ## Situation actuelle
 
-* [jabfy-core](../../composants/composants.md) passe par une **API compatible OpenAI** : il fonctionne avec llama.cpp comme avec Ollama, et extrait le JSON de la réponse avant vérification.
-* [jabfy-deploy](../../composants/composants.md) fournit **Ollama**, avec `qwen2.5:1.5b` par défaut.
-* [jabfy-voice](../../composants/composants.md) utilise `llama3.2` via Ollama.
+* [jabfy-core](../../composants/README.md) passe par une **API compatible OpenAI** : il fonctionne avec llama.cpp comme avec Ollama, et extrait le JSON de la réponse avant vérification.
+* [jabfy-deploy](../../composants/README.md) fournit **Ollama**, avec `qwen2.5:1.5b` par défaut.
+* [jabfy-stt](../../composants/README.md) utilise `llama3.2` via Ollama.
 * Limite connue : les modèles « raisonneurs » qui répondent dans un champ de réflexion séparé laissent la réponse vide, et la proposition est rejetée.
 
 ## Les solutions existantes

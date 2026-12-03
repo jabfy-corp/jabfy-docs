@@ -30,7 +30,7 @@ Machine : i7-13700HX, RTX 5060 Laptop 8 Go (voir [Machines](performance/)).
 | 27/10/2026 | `t_llm`            | Modèle via Ollama | Ministral 3 8B, GPU                     | 1,08 s  | [Intentions](intentions.md) |
 | 27/10/2026 | `t_llm`            | Modèle via Ollama | Ministral 3 8B, CPU seul                | 3,55 s  | [Intentions](intentions.md) |
 | 27/10/2026 | `t_verif + t_exec` | jabfy-bus         | Audit sur disque avec `fsync`           | 0,65 ms | [Bus](bus.md)               |
-| À mesurer  | `t_stt`            | jabfy-voice       | faster-whisper `base` puis `small`, CPU | —       | [WER](stt-wer.md)           |
+| À mesurer  | `t_stt`            | jabfy-stt       | faster-whisper `base` puis `small`, CPU | —       | [WER](stt-wer.md)           |
 | À mesurer  | `t_tts`            | jabfy-tts         | Kokoro-82M, premier son, CPU            | —       | —                           |
 
 ## Lecture

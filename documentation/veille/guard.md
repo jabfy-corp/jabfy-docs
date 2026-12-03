@@ -2,7 +2,7 @@
 
 | Responsables | Code                                                                       | Mise à jour |
 | ------------ | -------------------------------------------------------------------------- | ----------- |
-| Loan, Joan   | Python 3.11 ; bibliothèque sur la branche `guard-4`, pas encore sur `main` | 18/11/2026  |
+| Loan, Joan   | Python 3.11 ; bibliothèque sur `main` depuis le 23/11/2026 ([guard#5](https://github.com/jabfy-corp/jabfy-guard/pull/5)), embarquée dans Core | 03/12/2026  |
 
 > Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par les responsables.
 
@@ -33,7 +33,7 @@
 ## Ce que la veille change
 
 * **Deux approches à comparer, à la demande du mentor** : les règles déterministes maintenant, un modèle fine-tuné en Tek5. Le modèle ne pourra que s'ajouter aux règles (refuser plus), jamais les contourner.
-* **Guard est le point le plus en retard** : la bibliothèque n'est toujours pas sur `main`, alors que c'est elle qui rend l'IA sûre.
+* **La bibliothèque est sur `main` depuis le 23/11** et Core l'embarque, figée sur sa branche `main` ([core#19](https://github.com/jabfy-corp/jabfy-core/pull/19)). Prochaine étape : une version taguée, pour que Core et Deploy figent une version précise.
 
 ## Sources
 

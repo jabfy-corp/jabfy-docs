@@ -8,7 +8,7 @@
 
 ## Le problème constaté
 
-* **Une voix française naturelle, sans GPU et sans cloud.** La voix système actuelle de jabfy-voice (eSpeak NG) est robotique.
+* **Une voix française naturelle, sans GPU et sans cloud.** La voix système actuelle de jabfy-stt (eSpeak NG) est robotique.
 * **Commencer à parler avant que le modèle ait fini d'écrire** sa réponse, sinon l'attente s'additionne.
 
 ## Les technologies et pourquoi

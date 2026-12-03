@@ -8,7 +8,7 @@
 jabfy-core
 jabfy-guard
 jabfy-tts
-jabfy-voice
+jabfy-stt
 jabfy-desktop
 jabfy-web
 jabfy-mobile

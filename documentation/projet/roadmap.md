@@ -12,7 +12,7 @@ Cette page donne la vue d'ensemble des grandes étapes de développement. Chaque
 | Maison virtuelle 3D (jabfy-simulation) | 🟡 Fonctionnelle dans la V0.0.1, sur une branche |
 | Lancement en une commande (jabfy-deploy) | 🟡 Fonctionnel dans la V0.0.1, sur une branche |
 | **V0.0.1 : maison virtuelle pilotée par l'IA** | ✅ **Livrée et démontrable**, à partir de branches compatibles |
-| Voix (jabfy-voice) | 🟡 Boucle micro → transcription → réponse → voix, pas encore branchée sur Core |
+| Voix (jabfy-stt) | 🟡 Refonte en service d'écoute qui envoie le texte à Core (PR stt#9) ; mot d'activation à faire |
 | Synthèse vocale (jabfy-tts) | 🟡 Bibliothèque Rust autour de Kokoro, pas encore utilisée par la voix |
 | Clients (desktop, web, mobile) | ⚪ Squelettes, hors du périmètre actuel |
 | Documentation | ✅ Site unique, doc de chaque composant synchronisée automatiquement, veille, architecture et premières mesures |

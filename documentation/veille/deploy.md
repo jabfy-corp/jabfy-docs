@@ -2,7 +2,7 @@
 
 | Responsable | Code                                                             | Mise à jour |
 | ----------- | ---------------------------------------------------------------- | ----------- |
-| Loan        | Docker Compose et Python ; V1 en cours sur la branche `deploy-5` | 18/11/2026  |
+| Loan        | Docker Compose et Python ; V1 sur `main` depuis le 24/11/2026 ([deploy#6](https://github.com/jabfy-corp/jabfy-deploy/pull/6)) | 03/12/2026  |
 
 > Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par le responsable.
 
@@ -26,6 +26,7 @@
 
 * **Le verrou ne couvre pas tout** : les Dockerfiles téléchargent encore leur image Python et leurs dépendances au moment de la construction. Pour aller plus loin : figer aussi les images de base et les dépendances (fichier de verrouillage par composant).
 * **Le test de bout en bout doit tourner en CI** à chaque changement du verrou, pour répondre à la demande du mentor.
+* **Prochaine étape : la pile vocale** (jabfy-stt, jabfy-tts), avec un test audio de bout en bout ([deploy#7](https://github.com/jabfy-corp/jabfy-deploy/issues/7)). Le micro n'est pas disponible en CI : il faudra rejouer des fichiers audio.
 
 ## Sources
 

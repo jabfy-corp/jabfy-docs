@@ -21,7 +21,7 @@ Exemple : `tts-1-wiki-documentation`.
 | jabfy-guard | `guard` |
 | jabfy-simulation | `sim` |
 | jabfy-deploy | `deploy` |
-| jabfy-voice | `voice` |
+| jabfy-stt | `stt` |
 | jabfy-tts | `tts` |
 | jabfy-desktop | `desktop` |
 | jabfy-web | `web` |

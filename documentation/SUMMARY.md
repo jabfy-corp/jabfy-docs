@@ -16,7 +16,7 @@
 * [jabfy-bus](veille/bus.md)
 * [jabfy-guard](veille/guard.md)
 * [jabfy-simulation](veille/simulation.md)
-* [jabfy-voice](veille/voice.md)
+* [jabfy-stt](veille/stt.md)
 * [jabfy-tts](veille/tts.md)
 * [jabfy-deploy](veille/deploy.md)
 * [jabfy-desktop](veille/desktop.md)
@@ -254,6 +254,7 @@
 
 * [Suivi du projet](suivi/suivi/README.md)
   * [Modèle de RDV](suivi/suivi/modele-rdv.md)
+* [RDV de décembre 2026](suivi/2026-12.md)
 * [RDV du 19/11/2026](suivi/2026-11-19.md)
 * [RDV du 29/10/2026](suivi/2026-10-29.md)
 * [RDV du 16/10/2026](suivi/2026-10-16.md)

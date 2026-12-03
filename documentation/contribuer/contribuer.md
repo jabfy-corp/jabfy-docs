@@ -7,11 +7,11 @@ Tout le monde contribue par **pull request sur GitHub**. GitBook ne fait qu'affi
 | Contenu                                                                        | Où                                                 | Publication                                                                                          |
 | ------------------------------------------------------------------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | Veille, architecture, ADR, protection, performance, projet, suivi              | `documentation/` de jabfy-docs                     | Après fusion de la PR sur jabfy-docs                                                                 |
-| Doc technique d'un composant (installation, fonctionnement, interfaces, tests) | `docs/` du repo concerné (recommandé)              | Recopiée chaque nuit dans [Composants](../composants/composants.md), après fusion sur `main` du repo |
+| Doc technique d'un composant (installation, fonctionnement, interfaces, tests) | `docs/` du repo concerné (recommandé)              | Recopiée chaque nuit dans [Composants](../composants/README.md), après fusion sur `main` du repo |
 | Doc d'un composant dont le repo n'a pas encore de `docs/`                      | `documentation/composants/<repo>/` dans jabfy-docs | Après fusion de la PR sur jabfy-docs                                                                 |
 | Ce qui doit rester privé                                                       | `docs/_interne/` du repo concerné                  | Jamais                                                                                               |
 
-> Une page **recopiée** dans [Composants](../composants/composants.md) se modifie dans son repo d'origine, jamais dans GitBook ni dans jabfy-docs : la synchronisation suivante écraserait la modification.
+> Une page **recopiée** dans [Composants](../composants/README.md) se modifie dans son repo d'origine, jamais dans GitBook ni dans jabfy-docs : la synchronisation suivante écraserait la modification.
 
 ## Ajouter une trouvaille
 

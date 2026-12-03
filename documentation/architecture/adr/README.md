@@ -28,7 +28,7 @@ Les ADR 0002 à 0009 ont été rédigés **a posteriori**, le 27/10/2026, à par
 | Contrat d'API de Core (`/act`, `/simulation/propose` ou `/prompt`) | Trois versions selon la branche                                                 | [Interfaces](../interfaces.md)                |
 | Modèle de langage par défaut                                       | Les mesures montrent un écart net de compréhension entre 3B et 8B               | [LLM local](../../veille/etudes/llm-local.md) |
 | Moteur de wake word                                                | Prérequis de la commande vocale                                                 | [Wake word](../../veille/etudes/wake-word.md) |
-| Relier jabfy-voice (Python) et jabfy-tts (Rust)                    | Prérequis de la réponse vocale                                                  | [TTS](../../veille/etudes/tts.md)             |
+| Relier jabfy-stt (Python) et jabfy-tts (Rust)                    | Prérequis de la réponse vocale                                                  | [TTS](../../veille/etudes/tts.md)             |
 | Politique de licence des repos                                     | Repos publics sans licence                                                      | [Licences](../../protection/licences.md)      |
 
 ## Quand en écrire un

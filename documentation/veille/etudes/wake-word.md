@@ -10,7 +10,7 @@ Jabfy doit détecter en continu un mot d'activation (« Jabfy ») sur le micro, 
 
 ## Situation actuelle
 
-[jabfy-voice](../../composants/composants.md) n'a pas de wake word : il commence à enregistrer dès que le volume dépasse un seuil, puis s'arrête après un silence. L'assistant réagit donc à tout son assez fort.
+[jabfy-stt](../../composants/README.md) n'a pas de wake word : il commence à enregistrer dès que le volume dépasse un seuil, puis s'arrête après un silence. L'assistant réagit donc à tout son assez fort.
 
 ## Les solutions existantes
 
@@ -34,7 +34,7 @@ Mesure de référence : les faux déclenchements par heure, définis dans [Perfo
 
 **openWakeWord pour le prototype**, avec un modèle « Jabfy » entraîné par l'équipe :
 
-* il s'intègre directement à jabfy-voice, en Python, sur la même machine ;
+* il s'intègre directement à jabfy-stt, en Python, sur la même machine ;
 * l'entraînement par voix synthétiques permet de produire un modèle en français sans campagne d'enregistrement ;
 * **les modèles pré-entraînés ne peuvent pas être utilisés commercialement** (CC BY-NC-SA 4.0). Il faut entraîner notre propre modèle et vérifier la licence des données d'entraînement utilisées, qui peut elle aussi être non commerciale.
 

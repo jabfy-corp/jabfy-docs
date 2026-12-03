@@ -18,7 +18,7 @@ Ce qui est déjà en place :
 
 Ce qui manque ou pose problème :
 
-* l'interface web de jabfy-voice écoute sur tout le réseau local, sans authentification, et expose la conversation ;
+* l'interface web de jabfy-stt écoute sur tout le réseau local, sans authentification, et expose la conversation ;
 * aucune durée de conservation n'est définie pour le journal d'audit ni pour l'historique des conversations ;
 * l'absence de trafic sortant n'a pas encore été démontrée par une capture réseau.
 
@@ -47,7 +47,7 @@ Jabfy applique le principe de **minimisation par conception** :
 Actions à mener :
 
 * [ ] Démontrer l'absence de trafic sortant : capture réseau pendant un scénario complet de jabfy-simulation.
-* [ ] Limiter l'interface web de jabfy-voice à la machine locale (`127.0.0.1`).
+* [ ] Limiter l'interface web de jabfy-stt à la machine locale (`127.0.0.1`).
 * [ ] Définir et implémenter une durée de conservation pour l'audit et les conversations.
 * [ ] Documenter pour l'utilisateur ce qui est conservé, où, et comment l'effacer : voir [Protection › RGPD](../../protection/rgpd.md).
 

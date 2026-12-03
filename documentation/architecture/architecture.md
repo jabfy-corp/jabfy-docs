@@ -38,4 +38,4 @@ Les points faibles connus sont listés dans [CI/CD](ci-cd.md) et dans la page [P
 
 * Les diagrammes sont écrits en **Mermaid** dans les pages, donc versionnés avec le texte.
 * Une décision structurante donne lieu à un **ADR**, qui renvoie vers la fiche de [veille](../veille/veille/) d'où elle vient.
-* Le détail interne d'un composant reste dans le `docs/` de son repo et apparaît dans [Composants](../composants/composants.md). Ici, on ne décrit que ce qui traverse plusieurs repos.
+* Le détail interne d'un composant reste dans le `docs/` de son repo et apparaît dans [Composants](../composants/README.md). Ici, on ne décrit que ce qui traverse plusieurs repos.

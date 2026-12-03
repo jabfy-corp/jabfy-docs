@@ -6,8 +6,8 @@ Le fonctionnement 100 % local est un vrai argument : si aucune donnée ne quitte
 
 | Donnée                                 | Collectée par                | Stockée où          | Durée de conservation | Quitte la maison ? |
 | -------------------------------------- | ---------------------------- | ------------------- | --------------------- | ------------------ |
-| Audio du micro                         | jabfy-voice                  |                     |                       | Non (à démontrer)  |
-| Transcriptions                         | jabfy-voice, jabfy-core      |                     |                       |                    |
+| Audio du micro                         | jabfy-stt                  |                     |                       | Non (à démontrer)  |
+| Transcriptions                         | jabfy-stt, jabfy-core      |                     |                       |                    |
 | Demandes et propositions du modèle     | jabfy-core                   |                     |                       |                    |
 | Journal d'audit des commandes          | jabfy-bus                    | Fichier append-only |                       |                    |
 | États et télémétrie des appareils      | jabfy-bus                    |                     |                       |                    |

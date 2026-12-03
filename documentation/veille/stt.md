@@ -1,68 +1,38 @@
-# Reconnaissance vocale (STT)
+# jabfy-stt
 
-| Statut | Suivi par | Dernière mise à jour |
-|---|---|---|
-| Première version : choix confirmé, mesure de WER à faire | Elias | 27/10/2026 |
+| Responsable | Code | Mise à jour |
+| ----------- | ---- | ----------- |
+| Elias | Python ; ancien code sur `main`, refonte en service d'écoute dans la PR [stt#9](https://github.com/jabfy-corp/jabfy-stt/pull/9) (Eloi) | 03/12/2026 |
 
-## Le problème
+> Anciennement jabfy-voice, renommé le 01/12/2026. Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par le responsable.
 
-Transcrire en texte une demande orale en français, sur la machine, assez vite pour que la réponse paraisse immédiate, et assez juste pour que le modèle de langage comprenne l'intention. Les erreurs qui coûtent cher sont celles sur les noms de pièces et d'appareils, et sur les nombres (« mets le chauffage à 21 »).
+## Le problème constaté
 
-## Situation actuelle
+* **Comprendre le français parlé, sur la machine**, assez vite pour une conversation.
+* **Savoir quand l'utilisateur parle à Jabfy** : il n'y a pas encore de mot d'activation, donc le bruit et les conversations partent en transcription, puis vers Core.
+* **Savoir quand il a fini de parler** : la fin de phrase est détectée avec un seuil de volume. Un bruit de fond prolonge l'écoute, une voix faible la coupe.
+* **Ne pas envoyer n'importe quoi à Core** : avec la langue forcée en français, une phrase en anglais donne un texte faux mais plausible, qui peut déclencher une commande.
 
-[jabfy-voice](../composants/README.md) utilise **faster-whisper** avec le modèle `base`, sur CPU, quantifié en `int8`, langue forcée en français.
+## Les technologies et pourquoi
 
-## Les solutions existantes
+| Besoin | Choix | Pourquoi | Écarté |
+| --- | --- | --- | --- |
+| Rôle du service | Écoute seule : micro, détection de la parole, transcription, puis envoi du texte à Core (PR stt#9) | Le modèle de langage et la voix appartiennent à Core et à jabfy-tts ; toute action passe par Guard et le bus | Ancienne boucle complète (micro, Ollama, voix) : contournait Core |
+| Voix vers texte | faster-whisper, modèle `base` sur CPU, filtre de parole Silero activé ([ADR-0008](../architecture/adr/0008-faster-whisper.md)) | Whisper est le meilleur modèle libre en français ; cette version est jusqu'à 4 fois plus rapide que l'originale, pour la même qualité | Vosk : léger mais moins précis. Whisper original : plus lent. API cloud : contraire au 100 % local |
+| Micro | `sounddevice` et `numpy` (PR stt#9) | Remplace PyAudio et `audioop`, supprimé de Python 3.13 | PyAudio et `audioop` : ne tournent plus sous Python 3.13 |
+| Fin de parole | Seuil de volume et durée de silence, réglables par variables d'environnement | Simple et testable sans micro | Voir « Ce que la veille change » |
+| Mot d'activation | Aucun pour l'instant ([stt#10](https://github.com/jabfy-corp/jabfy-stt/issues/10)) | — | Proposé : openWakeWord, avec un modèle « Jabfy » entraîné par l'équipe ([Wake word](etudes/wake-word.md)) |
+| Suivi | Petite page web Flask (`GET /state`) | Une page de suivi, vite écrite | Les autres API Python sont en FastAPI ([ADR-0002](../architecture/adr/0002-fastapi.md)) : à aligner |
 
-- **Whisper (OpenAI)** — modèle de référence, multilingue (99 langues), en plusieurs tailles : `tiny` (39 M de paramètres), `base` (74 M), `small` (244 M), `medium` (769 M), `large-v3` (1,55 G) et `turbo` (809 M, presque aussi précis que `large-v3` mais bien plus rapide).
-- **faster-whisper** — réimplémentation de Whisper sur CTranslate2 : mêmes modèles et même précision, jusqu'à 4 fois plus rapide, et moins de mémoire grâce à la quantification `int8`.
-- **whisper.cpp** — Whisper en C/C++, optimisé pour le CPU et l'embarqué.
-- **Vosk** — moteur basé sur Kaldi, très léger, avec reconnaissance en flux (le texte arrive pendant que l'on parle).
-- **Parakeet TDT 0.6B v3 (NVIDIA)** — modèle récent pour 25 langues européennes dont le français, très rapide sur GPU NVIDIA.
-- **Voxtral (Mistral AI)** — modèles de transcription récents, à l'aise en français, mais plus lourds (3 milliards de paramètres pour le plus petit).
+## Ce que la veille change
 
-## Comparatif
-
-| Solution | 100 % local | Latence | Qualité en français | Mémoire | Licence |
-|---|---|---|---|---|---|
-| faster-whisper `base` (actuel) | Oui | Faible sur CPU | Correcte, nettement en dessous de `small` | ~1 Go | MIT (code et poids) |
-| faster-whisper `small` | Oui | Moyenne sur CPU | Bonne | ~2 Go | MIT |
-| faster-whisper `turbo` | Oui | Élevée sur CPU, faible sur GPU | Très bonne | ~6 Go | MIT |
-| whisper.cpp | Oui | Faible à moyenne sur CPU selon la taille | Identique à Whisper (mêmes poids) | Selon la taille, réduite par quantification | MIT |
-| Vosk, grand modèle français | Oui | Faible, en flux | WER 14,7 % sur Common Voice | 1,4 Go | Apache 2.0 |
-| Vosk, petit modèle français | Oui | Très faible, en flux | WER 24 % sur Common Voice | 41 Mo | Apache 2.0 |
-| Parakeet TDT 0.6B v3 | Oui | Très faible sur GPU NVIDIA | Bonne (25 langues européennes) | GPU recommandé | CC-BY-4.0 |
-| Voxtral Mini | Oui | Élevée sans GPU | Très bonne en français | GPU recommandé (3 G de paramètres) | Apache 2.0 |
-
-Mémoire : ordres de grandeur publiés par OpenAI pour Whisper, et par Alpha Cephei pour Vosk. Les WER Vosk sont ceux publiés par Alpha Cephei ; ceux de Jabfy, sur nos propres phrases de commande, restent à mesurer : voir [Performance › WER](../performance/stt-wer.md).
-
-## Choix retenu
-
-**faster-whisper**, déjà en place dans jabfy-voice, est confirmé :
-
-- même qualité que Whisper, plus rapide et plus léger, et licence MIT pour le code comme pour les poids ;
-- fonctionne sans GPU, ce qui correspond à la cible « box domestique ».
-
-Une décision reste à prendre sur **la taille du modèle** : `base` est rapide mais fait plus d'erreurs ; `small` est probablement le bon compromis sur CPU. Elle sera tranchée par la mesure du WER sur notre jeu de phrases.
-
-Solutions écartées pour l'instant :
-
-- **Vosk** : plus léger et en flux, mais sensiblement moins précis. À garder en réserve pour un satellite très peu puissant.
-- **Parakeet et Voxtral** : très bons, mais pensés pour un GPU, que la cible n'aura pas forcément. À suivre.
-- **Whisper d'origine (openai-whisper)** : même précision que faster-whisper, mais plus lent.
-
-## Avancées récentes
-
-- **Whisper `large-v3-turbo`** (fin 2024) : qualité proche de `large-v3` pour une fraction du temps de calcul.
-- **Parakeet TDT 0.6B v3** (2025) : NVIDIA étend à 25 langues européennes, dont le français, un modèle auparavant anglais.
-- **Voxtral** (2025) : Mistral AI publie sous licence Apache 2.0 des modèles de transcription à l'aise en français.
+* **La refonte corrige deux problèmes relevés le 18/11** : `audioop` disparaît, et la voix ne parle plus directement à Ollama.
+* **Le mot d'activation reste le premier manque** ([stt#10](https://github.com/jabfy-corp/jabfy-stt/issues/10)) : sans lui, tout son au-dessus du seuil part vers Core.
+* **Un seuil de confiance est prévu** ([stt#12](https://github.com/jabfy-corp/jabfy-stt/issues/12)) : faster-whisper donne une confiance par segment (`avg_logprob`, `no_speech_prob`), qui permet d'écarter une phrase mal comprise ou dans une autre langue.
+* **La taille du modèle reste à choisir sur mesure** : enregistrer les phrases de test, puis comparer `base` et `small` en taux d'erreur et en temps ([stt#11](https://github.com/jabfy-corp/jabfy-stt/issues/11), [STT](etudes/stt.md)).
 
 ## Sources
 
-- [OpenAI Whisper — tailles et mémoire des modèles](https://github.com/openai/whisper)
-- [faster-whisper (SYSTRAN)](https://github.com/SYSTRAN/faster-whisper)
-- [whisper.cpp](https://github.com/ggml-org/whisper.cpp)
-- [Vosk — catalogue des modèles et WER](https://alphacephei.com/vosk/models)
-- [NVIDIA Parakeet TDT 0.6B v3 — fiche du modèle](https://catalog.ngc.nvidia.com/orgs/nvidia/-/collections/parakeet-tdt-0.6b/)
-- [Voxtral vs Whisper 2026 (comparatif tiers)](https://weesperneonflow.ai/en/blog/2026-03-31-voxtral-whisper-open-source-speech-models-comparison-2026/)
-- [Best open source speech-to-text models in 2026 (comparatif tiers)](https://northflank.com/blog/best-open-source-speech-to-text-stt-model-in-2026-benchmarks)
+* [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Silero VAD](https://github.com/snakers4/silero-vad), [python-sounddevice](https://python-sounddevice.readthedocs.io/)
+* [PEP 594 : suppression de modules dont `audioop`](https://peps.python.org/pep-0594/)
+* Études détaillées : [STT](etudes/stt.md), [Wake word](etudes/wake-word.md)

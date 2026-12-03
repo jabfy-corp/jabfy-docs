@@ -4,7 +4,7 @@ Qui travaille sur quoi : c'est la première page à consulter pour savoir à qui
 
 | Personne | GitHub                                       | Repos principaux                                                  | Rôle |
 | -------- | -------------------------------------------- | ----------------------------------------------------------------- | ---- |
-| Elias    | [@Elious84](https://github.com/Elious84)     | jabfy-bus, jabfy-voice, jabfy-docs                                |      |
+| Elias    | [@Elious84](https://github.com/Elious84)     | jabfy-bus, jabfy-stt, jabfy-docs                                |      |
 | Eloi     | [@katu-dev](https://github.com/katu-dev)     | jabfy-tts, jabfy-desktop, jabfy-web, jabfy-mobile, jabfy-template |      |
 | Joan     | [@joanartepi](https://github.com/joanartepi) | jabfy-core                                                        |      |
 | Loan     | [@GnXloan](https://github.com/GnXloan)       | jabfy-deploy, jabfy-guard, jabfy-simulation, jabfy-website        |      |
@@ -21,7 +21,7 @@ D'après l'historique Git : à confirmer par chacun.
 | jabfy-guard      | Loan        | Joan      |
 | jabfy-simulation | Loan        | Siméon    |
 | jabfy-deploy     | Loan        |           |
-| jabfy-voice      | Elias       |           |
+| jabfy-stt      | Elias       |           |
 | jabfy-tts        | Eloi        |           |
 | jabfy-desktop    | Eloi        |           |
 | jabfy-web        | Eloi        |           |
@@ -40,7 +40,7 @@ D'après l'historique Git : à confirmer par chacun.
 | jabfy-simulation                                                | Simeon                        | 27/10 | ✅                                          |
 | jabfy-deploy                                                    | Loan                          | 27/10 | ✅                                          |
 | jabfy-tts                                                       | Eloi                          | 27/10 | ✅                                          |
-| jabfy-voice                                                     | Elias                         | 27/10 | En attente de fusion (PR)                  |
+| jabfy-stt                                                     | Elias                         | 27/10 | En attente de fusion (PR)                  |
 | jabfy-guard, desktop, web, mobile, website, prototype, template | —                             | —     | Pas encore de code à documenter sur `main` |
 
 ## Répartition des pages
@@ -52,7 +52,7 @@ En plus de ces pages, chaque responsable tient à jour le `docs/` de ses repos (
 | Personne | Veille                                                                                             | Architecture et ADR                                                                                                                                         | Performance                                                                      | Protection                                                                                             |
 | -------- | -------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | Elias    | [Protocoles domotiques](../veille/etudes/protocoles-domotiques.md), [STT](../veille/etudes/stt.md) | [Interfaces](../architecture/interfaces.md)                                                                                                                 | [WER](../performance/stt-wer.md), [Bus](../performance/bus.md)                   |                                                                                                        |
-| Eloi     | [TTS](../veille/etudes/tts.md)                                                                     | [ADR-0004 Electron/React](../architecture/adr/0004-electron-react.md)                                                                                       |                                                                                  | [Licences](../protection/licences.md), [Marque et antériorité](../protection/marque-et-anteriorite.md) |
+| Eloi     | [TTS](../veille/etudes/tts.md)                                                                     | [ADR-0011 Tauri](../architecture/adr/0011-tauri-remplace-electron.md)                                                                                       |                                                                                  | [Licences](../protection/licences.md), [Marque et antériorité](../protection/marque-et-anteriorite.md) |
 | Joan     | [LLM local](../veille/etudes/llm-local.md)                                                         | [Flux](../architecture/flux.md), [ADR-0002 FastAPI](../architecture/adr/0002-fastapi.md), [ADR-0003 Modèle local](../architecture/adr/0003-modele-local.md) | [Intentions](../performance/intentions.md)                                       |                                                                                                        |
 | Loan     |                                                                                                    | [Vue globale](../architecture/vue-globale.md), [CI/CD](../architecture/ci-cd.md)                                                                            | [Latence](../performance/latence.md), [CPU et RAM](../performance/ressources.md) | [Sécurité des repos](../protection/securite.md)                                                        |
 | Simeon   | [Wake word](../veille/etudes/wake-word.md), [Vie privée](../veille/etudes/vie-privee.md)           |                                                                                                                                                             | [Wake word](../performance/wake-word.md)                                         | [RGPD](../protection/rgpd.md), [Propriété intellectuelle](../protection/propriete-intellectuelle.md)   |

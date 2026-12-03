@@ -2,7 +2,7 @@
 
 | Responsables | Code                                                              | Mise à jour |
 | ------------ | ----------------------------------------------------------------- | ----------- |
-| Loan, Siméon | Python 3.11 ; `main`, intégration du bus sur la branche `core-12` | 18/11/2026  |
+| Loan, Siméon | Python 3.11 ; `main`, avec le bus et Guard embarqués depuis le 23/11/2026 ([core#13](https://github.com/jabfy-corp/jabfy-core/pull/13)) | 03/12/2026  |
 
 > Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par les responsables.
 
@@ -20,14 +20,14 @@
 | Parler au modèle             | Un seul client compatible OpenAI, derrière l'interface `LLMClient` ([ADR-0003](../architecture/adr/0003-modele-local.md)) | Changer de moteur ou de modèle ne demande que de la configuration                                                                                                      | Une classe par fournisseur : du code à chaque ajout. API native d'Ollama : lie Core à un seul moteur       |
 | Orchestration de l'IA        | Code maison avec `httpx`                                                                                                  | Le flux est court (une demande, une proposition) : un framework ajouterait des couches à comprendre et à déboguer. `httpx` permet de simuler le serveur dans les tests | LangChain, LlamaIndex : lourds, API qui change souvent, utiles surtout pour le RAG et les agents complexes |
 | API HTTP                     | FastAPI ([ADR-0002](../architecture/adr/0002-fastapi.md))                                                                 | Validation des entrées et documentation OpenAPI générées depuis les modèles Pydantic                                                                                   | Flask : validation à écrire à la main                                                                      |
-| Valider la réponse du modèle | Pydantic, `jsonschema` (branche `core-12`), puis jabfy-guard                                                              | Le modèle propose, une vérification déterministe décide ([ADR-0007](../architecture/adr/0007-ia-propose-guard-decide.md))                                              | Faire confiance au modèle : démenti par nos mesures                                                        |
+| Valider la réponse du modèle | Pydantic, `jsonschema`, puis jabfy-guard (embarqué)                                                              | Le modèle propose, une vérification déterministe décide ([ADR-0007](../architecture/adr/0007-ia-propose-guard-decide.md))                                              | Faire confiance au modèle : démenti par nos mesures                                                        |
 
 ## Ce que la veille change
 
 * **Sorties structurées.** Ollama et llama.cpp peuvent imposer un schéma JSON à la génération. Le JSON est alors toujours valide et ne cite que des appareils connus. Cela ne rend pas la compréhension meilleure ([LLM local](etudes/llm-local.md)).
 * **Le vérificateur actuel ne suffit pas.** Il ne contrôle que les noms d'appareils et les booléens : l'action non demandée de la mesure serait passée. D'où la priorité donnée à jabfy-guard.
 * **Direction du 17/11 : un orchestrateur et des spécialistes.** Core appelle la voix, la synthèse et plus tard la vision comme des outils, avec un point d'accès au modèle par rôle. À surveiller : l'appel d'outils natif des moteurs locaux, et le [Model Context Protocol](https://modelcontextprotocol.io/) comme format standard pour décrire ces outils.
-* **Trois versions de l'API coexistent** (`/act`, `/simulation/propose`, `/prompt`). Le contrat cible reste à choisir.
+* **Le contrat d'API n'est pas figé** : `/act` et `/prompt` coexistent sur `main`. Le figer et publier sa description OpenAPI est la première étape du pipeline vocal ([core#20](https://github.com/jabfy-corp/jabfy-core/issues/20)).
 
 ## Sources
 

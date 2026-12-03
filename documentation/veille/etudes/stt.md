@@ -10,7 +10,7 @@ Transcrire en texte une demande orale en français, sur la machine, assez vite p
 
 ## Situation actuelle
 
-[jabfy-voice](../../composants/composants.md) utilise **faster-whisper** avec le modèle `base`, sur CPU, quantifié en `int8`, langue forcée en français.
+[jabfy-stt](../../composants/README.md) utilise **faster-whisper** avec le modèle `base`, sur CPU, quantifié en `int8`, langue forcée en français.
 
 ## Les solutions existantes
 
@@ -38,7 +38,7 @@ Mémoire : ordres de grandeur publiés par OpenAI pour Whisper, et par Alpha Cep
 
 ## Choix retenu
 
-**faster-whisper**, déjà en place dans jabfy-voice, est confirmé :
+**faster-whisper**, déjà en place dans jabfy-stt, est confirmé :
 
 * même qualité que Whisper, plus rapide et plus léger, et licence MIT pour le code comme pour les poids ;
 * fonctionne sans GPU, ce qui correspond à la cible « box domestique ».

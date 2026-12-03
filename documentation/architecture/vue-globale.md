@@ -27,10 +27,10 @@ Un bloc par repo. Règle centrale : **l'IA propose, Guard autorise, le Bus exéc
 ```mermaid
 flowchart LR
   subgraph clients[Clients]
-    desktop[jabfy-desktop<br/>Electron + React]
+    desktop[jabfy-desktop<br/>Tauri + React]
     web[jabfy-web<br/>React]
     mobile[jabfy-mobile<br/>React Native]
-    voice[jabfy-voice<br/>micro · STT · TTS]
+    voice[jabfy-stt<br/>micro · transcription]
   end
   core[jabfy-core<br/>FastAPI · raisonnement]
   llm[(Serveur de modèles<br/>Ollama / llama.cpp)]
@@ -61,11 +61,12 @@ flowchart LR
 | jabfy-guard                            | Décide d'autoriser une commande : risques, politiques, refus par défaut   | Python, bibliothèque               | Code sur branche   |
 | jabfy-simulation                       | Maison virtuelle 3D qui parle de vrais protocoles                         | Python, FastAPI, Three.js          | ✅                  |
 | jabfy-deploy                           | Assemble et lance la pile                                                 | Docker Compose                     | ✅                  |
-| jabfy-voice                            | Micro, transcription, réponse, voix                                       | Python                             | ✅ (en PR)          |
+| jabfy-stt                              | Micro, détection de la parole, transcription ; envoie le texte à Core     | Python                             | ✅ (en PR)          |
 | jabfy-tts                              | Synthèse vocale locale                                                    | Rust (migration depuis TypeScript) | ✅                  |
-| jabfy-desktop, jabfy-web, jabfy-mobile | Interfaces utilisateur                                                    | Electron, React, React Native      | Pas encore de code |
+| jabfy-desktop                          | Interface utilisateur sur ordinateur                                      | Tauri 2, React                     | ✅                  |
+| jabfy-web, jabfy-mobile                | Interfaces web et mobile                                                  | React, React Native                | Pas encore de code |
 
-[jabfy-deploy](../composants/composants.md) assemble ces conteneurs : il possède la topologie, les connexions, les volumes et les contrôles de santé.
+[jabfy-deploy](../composants/README.md) assemble ces conteneurs : il possède la topologie, les connexions, les volumes et les contrôles de santé.
 
 ## Ce qui tourne aujourd'hui : la V0.0.1
 
@@ -144,4 +145,4 @@ flowchart LR
   app -->|/api/ai/*| core[(jabfy-core)]
 ```
 
-Le détail de chaque composant est dans [Composants](../composants/composants.md).
+Le détail de chaque composant est dans [Composants](../composants/README.md).

@@ -2,7 +2,7 @@
 
 Jabfy est un assistant domestique **100 % local** : il comprend une demande, propose une action, la fait vérifier de façon déterministe, puis l'exécute sur les appareils de la maison. Aucune donnée ne quitte le réseau local, et chaque décision est tracée.
 
-Ce site rassemble la documentation transverse de l'EIP : vision, veille, architecture globale, objectifs et comptes-rendus de suivi. La documentation technique de chaque composant vit dans son repo et est recopiée automatiquement dans [Composants](composants/composants.md).
+Ce site rassemble la documentation transverse de l'EIP : vision, veille, architecture globale, objectifs et comptes-rendus de suivi. La documentation technique de chaque composant vit dans son repo et est recopiée automatiquement dans [Composants](composants/README.md).
 
 ## Où en est le projet
 
@@ -44,13 +44,13 @@ L'IA propose, Guard autorise, le Bus exécute. Le détail est dans [Architecture
 | [jabfy-guard](https://github.com/jabfy-corp/jabfy-guard)           | Bibliothèque d'autorisation déterministe des commandes                      | Public     |
 | [jabfy-simulation](https://github.com/jabfy-corp/jabfy-simulation) | Maison virtuelle 3D parlant MQTT au format Zigbee2MQTT                      | Privé      |
 | [jabfy-deploy](https://github.com/jabfy-corp/jabfy-deploy)         | Assemblage, démarrage et topologie de la stack                              | Privé      |
-| [jabfy-voice](https://github.com/jabfy-corp/jabfy-voice)           | Micro, STT, réponse du modèle, synthèse vocale                              | Public     |
+| [jabfy-stt](https://github.com/jabfy-corp/jabfy-stt)           | Micro, détection de la parole, transcription ; envoie le texte à Core       | Public     |
 | [jabfy-tts](https://github.com/jabfy-corp/jabfy-tts)               | Bibliothèque Rust de synthèse vocale (Kokoro-82M)                           | Public     |
-| [jabfy-desktop](https://github.com/jabfy-corp/jabfy-desktop)       | Client Electron + React                                                     | Public     |
+| [jabfy-desktop](https://github.com/jabfy-corp/jabfy-desktop)       | Client Tauri + React                                                        | Public     |
 | [jabfy-web](https://github.com/jabfy-corp/jabfy-web)               | Client web React                                                            | Public     |
 | [jabfy-mobile](https://github.com/jabfy-corp/jabfy-mobile)         | Client React Native / Expo                                                  | Public     |
 | [jabfy-website](https://github.com/jabfy-corp/jabfy-website)       | Site vitrine                                                                | Privé      |
-| [jabfy-prototype](https://github.com/jabfy-corp/jabfy-prototype)   | Premier prototype Electron + FastAPI + Ollama                               | Public     |
+| [jabfy-prototype](https://github.com/jabfy-corp/jabfy-prototype)   | Premier prototype Electron + FastAPI + Ollama (archivé le 01/12/2026)       | Public     |
 | [jabfy-template](https://github.com/jabfy-corp/jabfy-template)     | Squelette de tout nouveau repo                                              | Public     |
 
 ## Où trouver quoi
@@ -60,10 +60,10 @@ L'IA propose, Guard autorise, le Bus exécute. Le détail est dans [Architecture
 | [Projet](projet/projet.md)                   | Vision, équipe, roadmap et jalons                                |
 | [Veille](veille/veille/)                     | Objectif obligatoire 1 : une page par problème dur               |
 | [Architecture](architecture/architecture.md) | Objectif obligatoire 2 : C4, flux, interfaces, CI/CD, ADR        |
-| [Composants](composants/composants.md)       | Doc technique recopiée depuis chaque repo                        |
+| [Composants](composants/README.md)       | Doc technique recopiée depuis chaque repo                        |
 | [Protection](protection/protection.md)       | Objectif complémentaire A : licences, marque, PI, sécurité, RGPD |
 | [Performance](performance/performance/)      | Objectif complémentaire D : métriques et benchmarks              |
 | [Contribuer](contribuer/contribuer.md)       | Conventions Git et écriture de la doc                            |
 | [Suivi](suivi/suivi/)                        | Comptes-rendus des RDV de suivi                                  |
 
-> Une page de [Composants](composants/composants.md) se modifie **dans son repo d'origine**, jamais dans GitBook : la synchronisation suivante écraserait la modification.
+> Une page de [Composants](composants/README.md) se modifie **dans son repo d'origine**, jamais dans GitBook : la synchronisation suivante écraserait la modification.

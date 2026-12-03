@@ -12,8 +12,8 @@ Lire la réponse à voix haute en français, sur la machine, avec une voix natur
 
 Deux solutions coexistent :
 
-* [jabfy-tts](../../composants/composants.md) est une bibliothèque Rust autour de **Kokoro-82M** (via kokoroxide), avec un mode « flux » qui synthétise chaque phrase dès qu'elle est complète.
-* [jabfy-voice](../../composants/composants.md) utilise **pyttsx3**, qui pilote le moteur vocal du système : eSpeak NG sous Linux.
+* [jabfy-tts](../../composants/README.md) est une bibliothèque Rust autour de **Kokoro-82M** (via kokoroxide), avec un mode « flux » qui synthétise chaque phrase dès qu'elle est complète.
+* [jabfy-stt](../../composants/README.md) utilise **pyttsx3**, qui pilote le moteur vocal du système : eSpeak NG sous Linux.
 
 ## Les solutions existantes
 
@@ -46,7 +46,7 @@ La latence au premier son de Jabfy fait partie de la [latence de bout en bout](.
 Points de vigilance :
 
 * **une seule voix française**, de qualité moyenne, et soumise à attribution (données SIWIS en CC BY) : à créditer dans le produit ;
-* **pyttsx3 est à retirer de jabfy-voice** au profit de Kokoro. Comme jabfy-tts est en Rust et jabfy-voice en Python, il faut décider comment les relier (bibliothèque Python de Kokoro ou service jabfy-tts appelé par la voix) : décision à prendre en équipe et à consigner dans un ADR.
+* **pyttsx3 est à retirer de jabfy-stt** au profit de Kokoro. Comme jabfy-tts est en Rust et jabfy-stt en Python, il faut décider comment les relier (bibliothèque Python de Kokoro ou service jabfy-tts appelé par la voix) : décision à prendre en équipe et à consigner dans un ADR.
 
 Solutions écartées :
 

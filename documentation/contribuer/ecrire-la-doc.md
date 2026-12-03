@@ -1,6 +1,6 @@
 # Écrire la doc d'un repo
 
-Chaque repo a un `README.md` et un dossier `docs/`. Le `docs/` est recopié automatiquement dans [Composants](../composants/composants.md) chaque nuit, dès qu'il est sur `main`.
+Chaque repo a un `README.md` et un dossier `docs/`. Le `docs/` est recopié automatiquement dans [Composants](../composants/README.md) chaque nuit, dès qu'il est sur `main`.
 
 ## Structure
 
@@ -18,7 +18,7 @@ docs/
 └── _interne/         # jamais publié : failles, notes privées
 ```
 
-Exemples complets : jabfy-bus, jabfy-core, jabfy-simulation, jabfy-deploy et jabfy-tts, dans [Composants](../composants/composants.md).
+Exemples complets : jabfy-bus, jabfy-core, jabfy-simulation, jabfy-deploy et jabfy-tts, dans [Composants](../composants/README.md).
 
 Tout fichier ou dossier dont le nom commence par `_` ou `.` reste dans le repo et n'est pas publié.
 

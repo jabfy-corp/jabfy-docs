@@ -1,31 +1,32 @@
 # jabfy-desktop
 
-| Responsable | Code                                                                    | Mise à jour |
-| ----------- | ----------------------------------------------------------------------- | ----------- |
-| Eloi        | Electron, React, TypeScript ; squelette sur `main` (un écran d'accueil) | 18/11/2026  |
+| Responsable | Code | Mise à jour |
+| ----------- | ---- | ----------- |
+| Eloi | Tauri 2, React, TypeScript ; sur `main` depuis le 01/12/2026 ([desktop#5](https://github.com/jabfy-corp/jabfy-desktop/pull/5)) | 03/12/2026 |
 
-> Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par le responsable.
+> Raisons tirées de l'[ADR-0011](../architecture/adr/0011-tauri-remplace-electron.md) et du code.
 
 ## Le problème constaté
 
 * **L'utilisateur a besoin d'une interface** pour parler à Jabfy, voir l'état de la maison et l'historique des actions.
 * **L'interface ne doit porter aucune décision** : elle affiche et transmet, Core propose, Guard décide.
-* **L'équipe est petite** : il faut partager le plus de code possible entre ordinateur, web et mobile.
+* **L'application tourne sur la même box que le modèle de langage**, sans GPU : chaque mégaoctet de mémoire qu'elle prend manque au modèle.
 
 ## Les technologies et pourquoi
 
-| Besoin                | Choix                                                             | Pourquoi                                                                   | Écarté                                                                                                |
-| --------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Application de bureau | Electron ([ADR-0004](../architecture/adr/0004-electron-react.md)) | Déjà utilisé dans le prototype ; un seul code pour Windows, macOS et Linux | Tauri : bien plus léger, mais un cœur en Rust à apprendre. Applications natives : trois bases de code |
-| Interface             | React et TypeScript                                               | Mêmes composants que le futur client web                                   | —                                                                                                     |
-| Construction          | Vite                                                              | Démarrage instantané en développement                                      | —                                                                                                     |
+| Besoin | Choix | Pourquoi | Écarté |
+| --- | --- | --- | --- |
+| Application de bureau | Tauri 2 ([ADR-0011](../architecture/adr/0011-tauri-remplace-electron.md)) | Utilise le moteur web du système au lieu d'embarquer Chromium : empreinte mémoire bien plus faible. Le cœur Rust lit les informations système (`sysinfo`) | Electron (choix initial, [ADR-0004](../architecture/adr/0004-electron-react.md)) : Chromium et Node embarqués, plusieurs centaines de Mo en permanence. Applications natives : trois bases de code |
+| Interface | React et TypeScript | Conservée lors de la migration ; mêmes composants que le futur client web | — |
+| Construction | Vite | Démarrage instantané en développement | — |
 
 ## Ce que la veille change
 
-* **Electron embarque un navigateur Chromium complet** : souvent plus de 100 Mo de mémoire au repos. Si l'application doit tourner sur la box à côté du modèle de langage, cette mémoire manque au modèle. **Tauri 2** (stable depuis octobre 2024) utilise le moteur web du système et produit des applications bien plus légères : à réévaluer avant d'écrire du vrai code, tant que le squelette est vide.
-* **Aucun responsable n'est disponible avant la semaine 8** de la roadmap.
+* **La veille du 18/11 proposait de réévaluer Tauri tant que le squelette était vide : c'est fait** (ADR-0011, 01/12/2026).
+* **La compilation Rust devient un prérequis** pour développer l'application, et la première compilation est longue.
+* **Le rendu sous Linux et macOS reste à valider** : les effets de fenêtre (transparence, flou) dépendent d'API propres à Windows.
 
 ## Sources
 
-* [Electron](https://www.electronjs.org/), [Tauri 2](https://v2.tauri.app/)
-* [Tauri : présentation et taille des applications](https://v2.tauri.app/start/)
+* [Tauri 2](https://v2.tauri.app/), [Electron](https://www.electronjs.org/)
+* [sysinfo](https://crates.io/crates/sysinfo)

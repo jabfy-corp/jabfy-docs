@@ -10,7 +10,7 @@ Une maison mélange des appareils Zigbee, Wi-Fi, Matter, Z-Wave, parfois Modbus 
 
 ## Situation actuelle
 
-[jabfy-bus](../../composants/composants.md) traduit chaque protocole vers un message JSON commun, le **bus JSON universel**, et fait vérifier toute commande avant de l'exécuter. Adapters disponibles : MQTT, Zigbee via Zigbee2MQTT, HTTP (interrogation et webhooks), Modbus TCP, et un squelette CoAP. La maison virtuelle de [jabfy-simulation](../../composants/composants.md) parle un vrai MQTT au format Zigbee2MQTT, du Modbus TCP et du HTTP, pour exercer ces adapters.
+[jabfy-bus](../../composants/README.md) traduit chaque protocole vers un message JSON commun, le **bus JSON universel**, et fait vérifier toute commande avant de l'exécuter. Adapters disponibles : MQTT, Zigbee via Zigbee2MQTT, HTTP (interrogation et webhooks), Modbus TCP, et un squelette CoAP. La maison virtuelle de [jabfy-simulation](../../composants/README.md) parle un vrai MQTT au format Zigbee2MQTT, du Modbus TCP et du HTTP, pour exercer ces adapters.
 
 Cette fiche résume l'audit complet des protocoles réalisé pour le bus : [`audit_protocoles_iot_jabfy_universal_json_bus.md`](https://github.com/jabfy-corp/jabfy-bus/blob/main/audit_protocoles_iot_jabfy_universal_json_bus.md) (environ 1 900 lignes, 16 protocoles étudiés).
 

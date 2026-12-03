@@ -7,13 +7,15 @@
 | Repo | Intégration continue | Livraison | État |
 |---|---|---|---|
 | jabfy-bus | `ci.yml` : tests sur Python 3.10, 3.11 et 3.12, puis démo du pipeline | `publish-image.yml` : image sur `ghcr.io/jabfy-corp/jabfy-bus` à chaque push sur `main` | ✅ Vert |
-| jabfy-core | `ci.yml` : `pytest` sur Python 3.11 | Workflow de publication d'image prêt sur la branche `core-3`, actif une fois fusionné sur `main` | ✅ Vert sur `main` |
+| jabfy-core | `ci.yml` : `pytest` sur Python 3.11 | `publish-image.yml` : image publiée à chaque push sur `main` (depuis le 23/11/2026) | ✅ Vert sur `main` |
 | jabfy-deploy | `ci.yml` : validation des fichiers Compose et tests du lanceur | `update-image-digest.yml` : met à jour le digest des images déployées | ✅ Vert |
 | jabfy-tts | `ci.yml` : `cargo fmt`, `clippy`, build release | `publish.yml` : publication à chaque release | ⚠️ Rouge sur les dernières PR |
 | jabfy-simulation | `ci.yml` : `npm ci`, `npm run lint`, `npm run build` | — | ❌ **Toujours rouge : workflow Node copié sur un projet Python** |
 | jabfy-website | `ci.yml` : lint et build Node | — | ✅ |
 | jabfy-docs | `check-docs.yml` : liens internes | `sync-composants.yml` chaque nuit, puis GitBook Git Sync | ✅ Vert |
-| jabfy-voice, jabfy-guard | Aucune CI sur `main` | — | ❌ |
+| jabfy-guard | `tests.yml` : tests Python | — | ✅ Vert (depuis le 23/11/2026) |
+| jabfy-stt | Aucune CI sur `main` | — | ❌ |
+| jabfy-desktop | Aucune CI sur `main` | — | ❌ |
 
 Workflows communs, fournis par [jabfy-template](https://github.com/jabfy-corp/jabfy-template) :
 
@@ -50,7 +52,8 @@ Secret utilisé : `DOCS_SYNC_TOKEN` dans jabfy-docs, en lecture seule sur les re
 ## Problèmes connus
 
 - [ ] **jabfy-simulation** : remplacer le workflow Node par `pytest`, sinon aucune PR de ce repo n'est réellement vérifiée.
-- [ ] **jabfy-voice, jabfy-guard** : aucune CI ; à ajouter dès que leurs tests existent.
+- [ ] **jabfy-stt** : aucune CI ; les tests arrivent avec la refonte (PR stt#9).
+- [x] **jabfy-guard** : tests Python en CI sur `main` depuis le 23/11/2026.
 - [ ] **jabfy-bus** : la CI n'installe pas FastAPI, donc ses 5 tests d'API sont sautés.
 - [ ] **Secrets d'organisation** : sur le plan GitHub gratuit, ils ne sont pas accessibles aux repos privés. Les secrets de notification (`DOCS_DISPATCH_TOKEN`, `JABFY_DEPLOY_DISPATCH_TOKEN`) doivent être créés repo par repo.
 

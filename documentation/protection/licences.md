@@ -13,7 +13,7 @@
 | jabfy-tts | Public | MIT dans `Cargo.toml`, sans fichier `LICENSE` |
 | jabfy-core | Public | Aucune |
 | jabfy-guard | Public | Aucune |
-| jabfy-voice | Public | Aucune |
+| jabfy-stt | Public | Aucune |
 | jabfy-desktop | Public | Aucune |
 | jabfy-web | Public | Aucune |
 | jabfy-mobile | Public | Aucune |
@@ -36,11 +36,11 @@ La licence d'un modèle (ses poids) est souvent différente de celle du code qui
 | Élément | Utilisé dans | Licence du code | Licence du modèle | Usage commercial | Vérifié le |
 |---|---|---|---|---|---|
 | Kokoro-82M | jabfy-tts | | | | |
-| faster-whisper | jabfy-voice | | | | |
-| pyttsx3 | jabfy-voice | | | | |
-| Ollama | jabfy-deploy, jabfy-voice | | sans objet | | |
+| faster-whisper | jabfy-stt | | | | |
+| pyttsx3 | jabfy-stt | | | | |
+| Ollama | jabfy-deploy, jabfy-stt | | sans objet | | |
 | qwen2.5:1.5b | jabfy-deploy | sans objet | | | |
-| llama3.2 | jabfy-voice | sans objet | | | |
+| llama3.2 | jabfy-stt | sans objet | | | |
 | paho-mqtt, fastapi, pymodbus, pyyaml | jabfy-bus (extras) | | sans objet | | |
 | Pydantic | jabfy-guard | | sans objet | | |
 

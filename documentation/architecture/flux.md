@@ -44,7 +44,7 @@ Points importants :
 sequenceDiagram
   autonumber
   actor U as Habitant
-  participant V as jabfy-voice
+  participant V as jabfy-stt
   participant C as jabfy-core
   participant L as Modèle local
   participant G as jabfy-guard
@@ -69,7 +69,7 @@ sequenceDiagram
   T->>U: voix, phrase par phrase
 ```
 
-Ce qui manque pour y arriver : le wake word ([veille](../veille/etudes/wake-word.md)), le branchement de jabfy-voice sur jabfy-core, la convergence de la V0.0.1 sur `main`, et le choix de l'intégration entre la voix (Python) et jabfy-tts (Rust).
+Ce qui manque pour y arriver : le wake word ([veille](../veille/etudes/wake-word.md)), le branchement de jabfy-stt sur jabfy-core, la convergence de la V0.0.1 sur `main`, et le choix de l'intégration entre la voix (Python) et jabfy-tts (Rust).
 
 ## Étapes mesurées
 
@@ -77,8 +77,8 @@ Chaque étape a son chronomètre, pour savoir où part le temps. Détail dans [P
 
 | Étape                              | Composant               | Mesure             | Valeur mesurée (27/10/2026)                |
 | ---------------------------------- | ----------------------- | ------------------ | ------------------------------------------ |
-| Détection du wake word             | jabfy-voice             | `t_wake`           | Pas encore de wake word                    |
-| Fin de parole → texte              | jabfy-voice             | `t_stt`            | À mesurer                                  |
+| Détection du wake word             | jabfy-stt             | `t_wake`           | Pas encore de wake word                    |
+| Fin de parole → texte              | jabfy-stt             | `t_stt`            | À mesurer                                  |
 | Demande → proposition              | jabfy-core + modèle     | `t_llm`            | 0,3 à 3,6 s selon le modèle et le matériel |
 | Proposition → décision → exécution | jabfy-bus + jabfy-guard | `t_verif + t_exec` | 0,65 ms avec audit sur disque              |
 | Texte → premier son                | jabfy-tts               | `t_tts`            | À mesurer                                  |
