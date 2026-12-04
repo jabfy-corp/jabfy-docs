@@ -59,16 +59,15 @@ Au 26/10/2026 :
 
 - **La V0.0.1 est sur `main`** depuis la fusion de la PR #6 le 26/10 : `authorizer` Guard, admission à usage unique, audit écrit avant l'envoi, type `user_situation`, origines autorisées, actions de position et de mode.
 - L'image conteneur est publiée sur `ghcr.io/jabfy-corp/jabfy-bus` à chaque push sur `main`.
-- 96 tests unitaires, sans réseau ni matériel.
+- 100 tests unitaires, sans réseau ni matériel.
 
 ## Limites connues et TODO
 
 - [ ] `jabfy-bus serve` lit la configuration, mais ne démarre ni les adapters ni les policies qu'elle contient, et n'enregistre aucun transport. L'API servie reste vide tant que rien ne publie sur le bus.
-- [ ] La CI n'installe pas FastAPI : les 5 tests d'API (CORS, origines WebSocket) y sont sautés.
 - [ ] `jabfy-bus validate` sur un fichier introuvable affiche une trace Python au lieu d'un message d'erreur.
 - [ ] Pas encore de validation humaine pour les commandes `high` et `critical` : Guard peut refuser, mais personne ne confirme.
 - [ ] L'adapter CoAP est un squelette, sans transport.
-- [ ] Des adapters sont en cours sur des branches non fusionnées depuis juillet : `feat/home-assistant-bridge`, `feat/matter-adapter`, `feat/opcua-adapter`, `feat/ble-presence`, `feat/capability-discovery`.
+- [ ] Deux brouillons attendent sur des branches non fusionnées depuis juillet : `feat/matter-adapter` (Matter, P1) et `feat/capability-discovery`.
 - [ ] Générer la doc de référence des messages à partir de `schemas/`.
 
 Suite du travail : [Roadmap](roadmap.md).
