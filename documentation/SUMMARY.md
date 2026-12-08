@@ -251,6 +251,7 @@
 * [Contribuer à la doc](contribuer/contribuer.md)
 * [Conventions Git](contribuer/conventions-git.md)
 * [Écrire la doc d'un repo](contribuer/ecrire-la-doc.md)
+* [Administrer la doc et GitBook](contribuer/gitbook.md)
 
 ## Suivi
 

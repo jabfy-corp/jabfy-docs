@@ -38,6 +38,6 @@ Tout fichier ou dossier dont le nom commence par `_` ou `.` reste dans le repo e
 1. Créer son `docs/` en suivant la structure ci-dessus, et le fusionner sur `main`.
 2. Vérifier que le repo est listé dans `composants.txt` de jabfy-docs.
 3. **Repo privé** : vérifier que le token `DOCS_SYNC_TOKEN` de jabfy-docs a accès à ce repo (en lecture seule). Sa doc devient lisible sur le site : ce qui doit rester privé va dans `docs/_interne/`.
-4. Pour une publication immédiate plutôt que nocturne : copier `.github/workflows/notify-docs.yml` depuis jabfy-template et créer le secret `DOCS_DISPATCH_TOKEN` **dans le repo**, car sur le plan GitHub gratuit, les secrets d'organisation ne sont pas accessibles aux repos privés.
+4. Pour une publication immédiate plutôt que nocturne : copier `.github/workflows/notify-docs.yml` depuis jabfy-core et donner au repo l'accès au secret `DOCS_DISPATCH_TOKEN`. Secret d'organisation pour un repo public ; secret du repo pour un repo privé, car sur le plan GitHub gratuit les secrets d'organisation ne sont pas accessibles aux repos privés. Détails dans [Administrer la doc et GitBook](gitbook.md#secrets).
 
 Sans attendre la nuit, la synchronisation se lance à la main : jabfy-docs → Actions → « Sync composants » → « Run workflow ».

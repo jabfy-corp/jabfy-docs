@@ -49,4 +49,4 @@ La CI vérifie que les liens internes ne sont pas cassés.
 | Un compte-rendu de RDV      | [suivi/modele-rdv.md](../suivi/suivi/modele-rdv.md)           |
 | La doc d'un repo            | [Écrire la doc d'un repo](ecrire-la-doc.md)                   |
 
-Voir aussi les [conventions Git](conventions-git.md).
+Voir aussi les [conventions Git](conventions-git.md), et [Administrer la doc et GitBook](gitbook.md) pour ajouter un repo, relancer une synchronisation ou réparer une panne.
