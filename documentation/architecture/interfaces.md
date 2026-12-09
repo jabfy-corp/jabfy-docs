@@ -11,7 +11,7 @@ Les repos ne se parlent qu'à travers des contrats. Toute modification d'un cont
 | Inventaire de la maison    | jabfy-simulation                     | HTTP/JSON (`GET /api/ai/context`)                                   | Core                       | [Interfaces de jabfy-simulation](../composants/README.md)                                                    |
 | Topics des appareils       | Zigbee2MQTT, émulé par la simulation | MQTT : `zigbee2mqtt/<id>` (état), `zigbee2mqtt/<id>/set` (commande) | jabfy-bus                  | Convention Zigbee2MQTT                                                                                           |
 | Autorisation des commandes | jabfy-guard                          | API Python (`evaluate`, `load_policies`)                            | jabfy-bus (`authorizer`)   | Branche `guard-4-v001-deployment`                                                                                |
-| Synthèse vocale            | jabfy-tts                            | API Rust (`JabfyTts`, `TtsStream`)                                  | Core (prévu)               | [Interfaces de jabfy-tts](../composants/README.md)                                                           |
+| Synthèse vocale            | jabfy-tts                            | Bibliothèque Rust et service HTTP optionnel                                  | Service HTTP pour Core en PR               | [Interfaces de jabfy-tts](../composants/jabfy-tts/interfaces.md)                                                           |
 | Suivi de la voix           | jabfy-stt                          | HTTP/JSON (`GET /state`)                                            | Interface web de la voix   | [Interfaces de jabfy-stt](../composants/README.md)                                                         |
 | Serveur de modèles         | Ollama / llama.cpp                   | API compatible OpenAI                                               | Core, voice                | Spécification OpenAI Chat Completions                                                                            |
 
@@ -47,6 +47,17 @@ Depuis core#13 (23/11/2026), `main` expose deux chemins pour l'IA. Le contrat ci
 | `POST /act` | N'est plus actif depuis core#13 | — |
 
 **Décision à prendre** : garder `/prompt` seul ou aussi `/simulation/propose`, le documenter en OpenAPI, puis aligner la simulation, jabfy-stt et les clients dessus.
+
+## Réponse à un prompt et lecture audio (PR du 9 décembre)
+
+| Requête | Résultat |
+| --- | --- |
+| `POST /prompt` sur Core | Accepte la demande et renvoie un `prompt_id` (HTTP 202). |
+| `GET /prompts/{prompt_id}` sur Core | Permet de suivre les étapes. Le champ `reply` contient le texte à afficher. Quand une réponse et une URL TTS sont disponibles dans la configuration, Core ajoute `audio_url`. |
+| `GET /prompts/{prompt_id}/audio` sur Core | Synthétise la réponse enregistrée et renvoie un fichier `audio/wav`. Relire l’audio ne relance aucune commande domotique. Un identifiant inconnu donne 404, une réponse en attente 409 et un service vocal désactivé ou indisponible 503. |
+| `POST /speech` sur TTS | Reçoit de Core le texte brut en UTF-8 et retourne un WAV mono à 24 kHz avec la voix française Siwis. |
+
+Core expose aussi `GET /tts/health` pour vérifier la disponibilité du service. Le [parcours depuis le Desktop](flux.md) décrit le lancement et l’utilisation.
 
 ## À mettre en place
 

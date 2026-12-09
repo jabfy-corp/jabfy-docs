@@ -68,7 +68,11 @@ flowchart LR
 
 [jabfy-deploy](../composants/README.md) assemble ces conteneurs : il possède la topologie, les connexions, les volumes et les contrôles de santé.
 
-## Ce qui tourne aujourd'hui : la V0.0.1
+## Intégration du 9 décembre 2026
+
+Le Desktop affiche la maison 3D servie par le simulateur. Core fournit le texte des réponses et contacte le service Kokoro pour leur lecture audio. Deploy configure le moteur IA et les services optionnels. Les commandes de lancement et les cinq PR figurent dans le [parcours de démonstration](flux.md).
+
+## Périmètre historique de la V0.0.1
 
 La V0.0.1 est une **maison virtuelle pilotée par l'IA**, lancée en une commande par jabfy-deploy. Elle diffère de la cible sur trois points :
 

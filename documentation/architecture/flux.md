@@ -1,6 +1,18 @@
 # Flux d'une demande
 
-## Aujourd'hui (V0.0.1) : demande texte dans la maison virtuelle
+## Essayer la maison depuis le Desktop
+
+Les cinq PR du 9 décembre 2026 proposent le parcours suivant sur leurs branches d’intégration.
+
+1. Depuis `jabfy-deploy`, copier `.env.exemple` vers `.env` à la première installation. Choisir `JABFY_AI_BACKEND=ollama` (par défaut) ou `JABFY_AI_BACKEND=llama.cpp`. Pour llama.cpp, renseigner aussi `JABFY_GGUF_PATH` avec le chemin du modèle GGUF local.
+2. Lancer `python3 scripts/deploy.py up`, puis `python3 scripts/deploy.py model`. Avec Ollama, cette seconde commande télécharge le modèle. Avec llama.cpp, elle affiche son alias. Les modules STT et site web sont facultatifs et se sélectionnent via `JABFY_MODULES`.
+3. Depuis un autre terminal dans le même dépôt, lancer `python3 scripts/deploy.py desktop` avec la branche Desktop correspondante dans le dépôt voisin. L’onglet **Maison 3D** ouvre le simulateur local (port 8080 par défaut). Il conserve la caméra quand on change d’onglet. La maison reprend le logo et le thème clair ou sombre du Desktop. Le réglage jour/nuit, lui, change la lumière extérieure simulée que Jabfy peut consulter.
+4. Demander « Quelles lampes sont allumées ? » ou « Fais-moi un rapport sur le détecteur de fumée de la cuisine ». Core consulte l’état de la maison et affiche une réponse en français. Avec « Allume la lampe du salon », la confirmation dépend du résultat renvoyé par le bus. Si une étape échoue, la réponse le signale.
+5. Pour écouter la réponse, préparer les modèles Kokoro et espeak-ng dans le dépôt TTS voisin, renseigner `JABFY_TTS_ASSETS` et `JABFY_TTS_URL` dans le `.env` de Deploy, puis relancer `up` pour appliquer la configuration. Dans un terminal dédié, lancer `python3 scripts/deploy.py tts`. Le Desktop et le panneau IA du simulateur peuvent lire la réponse terminée. Si la synthèse est indisponible, le texte reste consultable.
+
+Branches et prérequis détaillés dans [Deploy #12](https://github.com/jabfy-corp/jabfy-deploy/pull/12), [Desktop #8](https://github.com/jabfy-corp/jabfy-desktop/pull/8), [Simulation #11](https://github.com/jabfy-corp/jabfy-simulation/pull/11), [Core #25](https://github.com/jabfy-corp/jabfy-core/pull/25) et [TTS #15](https://github.com/jabfy-corp/jabfy-tts/pull/15).
+
+## Parcours historique V0.0.1 avec le bouton « Appliquer »
 
 ```mermaid
 sequenceDiagram
@@ -69,7 +81,7 @@ sequenceDiagram
   T->>U: voix, phrase par phrase
 ```
 
-Ce qui manque pour y arriver : le wake word ([veille](../veille/etudes/wake-word.md)), le branchement de jabfy-stt sur jabfy-core, la convergence de la V0.0.1 sur `main`, et le choix de l'intégration entre la voix (Python) et jabfy-tts (Rust).
+Sur les branches du 9 décembre, la partie texte → voix utilise déjà le service HTTP de jabfy-tts. La boucle complète depuis le micro reste à intégrer. L’envoi des transcriptions STT vers Core est désactivé dans Deploy et la synthèse démarre une fois la réponse complète.
 
 ## Étapes mesurées
 
