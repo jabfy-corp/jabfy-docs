@@ -49,7 +49,7 @@ Depuis core#13 (23/11/2026), `main` expose deux chemins pour l'IA. Le contrat ci
 
 **Conversation sur plusieurs tours.** `POST /prompt` accepte un `conversation_id` facultatif (lettres, chiffres et `-`, 64 caractères au plus). Les demandes qui portent la même valeur partagent un fil : « allume la lampe » puis « éteins-la » désigne le même appareil. Le fil vit en mémoire de Core et disparaît au redémarrage. Détail : [fonctionnement de jabfy-core](../composants/README.md).
 
-**Refus du guard.** Une valeur de paramètre hors schéma (absente, liste, `nan`, `inf`) est refusée avec le code `INVALID_PARAMETERS`.
+**Refus du guard.** Une valeur de paramètre hors schéma est refusée avec le code `INVALID_PARAMETERS`. Le refus des valeurs `nan`, `inf` et des listes est prévu dans la prochaine version du guard.
 
 **Décision à prendre** : garder `/prompt` seul ou aussi `/simulation/propose`, le documenter en OpenAPI, puis aligner la simulation, jabfy-stt et les clients dessus.
 
