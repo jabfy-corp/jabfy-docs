@@ -38,6 +38,14 @@ Points importants :
 * **les commandes manuelles** (clic sur un appareil dans la scène 3D) suivent le même chemin Guard → Bus → audit ;
 * **si l'écriture de l'audit échoue, la commande n'est pas envoyée**.
 
+## Aujourd'hui : conversation sur plusieurs tours (état au 14/12/2026)
+
+* Chaque demande peut porter un `conversation_id` ; Core le garde comme identifiant de fil. Au tour suivant, il reprend les messages précédents et les appareils visés au dernier tour qui en avait.
+* Quand une consigne désigne plusieurs appareils (« la lampe ») et qu'un seul figure dans le fil, c'est celui-là. Sinon Core pose la question « Quel appareil voulez-vous dire ? ».
+* L'agent a un niveau de réflexion réglable (`JABFY_REFLEXION`) et connaît les fiches des appareils (capacités, unités).
+* L'onglet Voice de jabfy-desktop envoie la consigne dite à l'oral par `/agent/prompt/stream` avec le même `conversation_id`, et lit la réponse au fil de l'eau.
+* La suite du chemin ne change pas : Guard, Bus, audit, appareil.
+
 ## Cible : du mot d'activation à la réponse vocale
 
 ```mermaid

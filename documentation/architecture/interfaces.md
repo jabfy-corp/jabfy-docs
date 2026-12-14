@@ -44,7 +44,12 @@ Depuis core#13 (23/11/2026), `main` expose deux chemins pour l'IA. Le contrat ci
 | --- | --- | --- |
 | `POST /prompt`, `GET /prompts/{id}` | Core transforme la demande en commandes publiées sur le bus, vérifiées puis exécutées ; l'exécution se suit étape par étape | Panneau IA de jabfy-simulation (`/api/ai/prompt`), jabfy-desktop |
 | `POST /simulation/propose`, `GET /simulation/home` | Core propose ; la simulation applique après un clic | Panneau IA de jabfy-simulation (`/api/ai/propose`) |
+| `POST /prompt/stream` (côté desktop : `POST /agent/prompt/stream`) | Même demande que `/prompt`, rendue en flux d'événements ; utilisée par l'onglet Voice du desktop | jabfy-desktop |
 | `POST /act` | N'est plus actif depuis core#13 | — |
+
+**Conversation sur plusieurs tours.** `POST /prompt` accepte un `conversation_id` facultatif (lettres, chiffres et `-`, 64 caractères au plus). Les demandes qui portent la même valeur partagent un fil : « allume la lampe » puis « éteins-la » désigne le même appareil. Le fil vit en mémoire de Core et disparaît au redémarrage. Détail : [fonctionnement de jabfy-core](../composants/README.md).
+
+**Refus du guard.** Une valeur de paramètre hors schéma (absente, liste, `nan`, `inf`) est refusée avec le code `INVALID_PARAMETERS`.
 
 **Décision à prendre** : garder `/prompt` seul ou aussi `/simulation/propose`, le documenter en OpenAPI, puis aligner la simulation, jabfy-stt et les clients dessus.
 
