@@ -2,7 +2,7 @@
 
 | Responsables | Code                                                                       | Mise à jour |
 | ------------ | -------------------------------------------------------------------------- | ----------- |
-| Loan, Joan   | Python 3.11 ; bibliothèque sur `main` depuis le 23/11/2026 ([guard#5](https://github.com/jabfy-corp/jabfy-guard/pull/5)), embarquée dans Core | 03/12/2026  |
+| Loan, Joan   | Python 3.11 ; bibliothèque sur `main` depuis le 23/11/2026 ([guard#5](https://github.com/jabfy-corp/jabfy-guard/pull/5)), embarquée dans Core | 14/12/2026  |
 
 > Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par les responsables.
 
@@ -34,8 +34,12 @@
 
 * **Deux approches à comparer, à la demande du mentor** : les règles déterministes maintenant, un modèle fine-tuné en Tek5. Le modèle ne pourra que s'ajouter aux règles (refuser plus), jamais les contourner.
 * **La bibliothèque est sur `main` depuis le 23/11** et Core l'embarque, figée sur sa branche `main` ([core#19](https://github.com/jabfy-corp/jabfy-core/pull/19)). Prochaine étape : une version taguée, pour que Core et Deploy figent une version précise.
+* **Limite connue : le Guard vérifie l'action, pas l'outil** (veille du 14/12). Il contrôle l'action demandée (liste blanche, refus par défaut), mais pas l'outil que l'agent a choisi pour la produire. Si l'IA est trompée (faux souvenir, nom d'appareil piégé) et appelle un outil que le Guard autorise pour cette action, rien ne le signale.
+* **État aujourd'hui** : faiblesse de conception à anticiper, pas un trou actuel. Elle n'est pas exploitable par l'attaque MemMorph (empoisonnement de mémoire qui fait choisir un autre outil, arXiv 2605.26154) tant que jabfy-core n'a ni mémoire longue ni choix entre plusieurs outils ; aucun test ne la couvre encore.
+* **Proposition (à valider en équipe)** : à traiter avant d'ajouter une mémoire longue ou plusieurs outils : (1) règle « outil attendu pour cette intention » dans le Guard ; (2) test où une mémoire empoisonnée désigne un autre outil, qui doit être refusé ; (3) revue de la politique du Guard. Suivi dans la [feuille de route](../projet/roadmap.md) (étape « Sécurité de la mémoire de l'agent »). Détail et références, dont l'édition 2026 de l'OWASP LLM Top 10 (03/08/2026, LLM03 Excessive Agency) : [Sécurité des agents IA](etudes/securite-agents.md).
 
 ## Sources
 
 * [OWASP Top 10 pour les applications LLM : injection de prompt, actions excessives](https://genai.owasp.org/llm-top-10/)
+* [Sécurité des agents IA : MemMorph et OWASP 2026](etudes/securite-agents.md)
 * Les liens du tableau ci-dessus
