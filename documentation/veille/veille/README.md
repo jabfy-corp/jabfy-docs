@@ -24,7 +24,7 @@ Pas de fiche pour les repos sans code : **jabfy-web** et **jabfy-mobile** (READM
 
 ## Études par domaine
 
-Six sujets demandent une comparaison détaillée, avec mesures : wake word, STT, LLM local, TTS, protocoles domotiques et vie privée. Voir les [études par domaine](../etudes/).
+Sept sujets demandent une comparaison détaillée, avec mesures : wake word, STT, LLM local, TTS, protocoles domotiques, vie privée et sécurité des agents IA. Voir les [études par domaine](../etudes/).
 
 ## Ce que la veille a changé dans le projet
 

@@ -28,6 +28,7 @@
   * [Synthèse vocale (TTS)](veille/etudes/tts.md)
   * [Protocoles domotiques](veille/etudes/protocoles-domotiques.md)
   * [Vie privée](veille/etudes/vie-privee.md)
+  * [Sécurité des agents IA](veille/etudes/securite-agents.md)
 
 ## Architecture
 

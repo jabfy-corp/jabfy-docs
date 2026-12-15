@@ -2,7 +2,7 @@
 
 | Responsable | Code | Mise à jour |
 | ----------- | ---- | ----------- |
-| Elias | Python ; ancien code sur `main`, refonte en service d'écoute dans la PR [stt#9](https://github.com/jabfy-corp/jabfy-stt/pull/9) (Eloi) | 03/12/2026 |
+| Elias | Python ; ancien code sur `main`, refonte en service d'écoute dans la PR [stt#9](https://github.com/jabfy-corp/jabfy-stt/pull/9) (Eloi) | 14/12/2026 |
 
 > Anciennement jabfy-voice, renommé le 01/12/2026. Raisons reconstituées à partir du code, des ADR et des mesures. À confirmer par le responsable.
 
@@ -18,7 +18,7 @@
 | Besoin | Choix | Pourquoi | Écarté |
 | --- | --- | --- | --- |
 | Rôle du service | Écoute seule : micro, détection de la parole, transcription, puis envoi du texte à Core (PR stt#9) | Le modèle de langage et la voix appartiennent à Core et à jabfy-tts ; toute action passe par Guard et le bus | Ancienne boucle complète (micro, Ollama, voix) : contournait Core |
-| Voix vers texte | faster-whisper, modèle `base` sur CPU, filtre de parole Silero activé ([ADR-0008](../architecture/adr/0008-faster-whisper.md)) | Whisper est le meilleur modèle libre en français ; cette version est jusqu'à 4 fois plus rapide que l'originale, pour la même qualité | Vosk : léger mais moins précis. Whisper original : plus lent. API cloud : contraire au 100 % local |
+| Voix vers texte | faster-whisper, modèle `base` sur CPU, filtre de parole Silero absent de la branche principale, activé dans la PR stt#9 ouverte ([ADR-0008](../architecture/adr/0008-faster-whisper.md)) | Whisper est le meilleur modèle libre en français ; cette version est jusqu'à 4 fois plus rapide que l'originale, pour la même qualité | Vosk : léger mais moins précis. Whisper original : plus lent. API cloud : contraire au 100 % local |
 | Micro | `sounddevice` et `numpy` (PR stt#9) | Remplace PyAudio et `audioop`, supprimé de Python 3.13 | PyAudio et `audioop` : ne tournent plus sous Python 3.13 |
 | Fin de parole | Seuil de volume et durée de silence, réglables par variables d'environnement | Simple et testable sans micro | Voir « Ce que la veille change » |
 | Mot d'activation | Aucun pour l'instant ([stt#10](https://github.com/jabfy-corp/jabfy-stt/issues/10)) | — | Proposé : openWakeWord, avec un modèle « Jabfy » entraîné par l'équipe ([Wake word](etudes/wake-word.md)) |
