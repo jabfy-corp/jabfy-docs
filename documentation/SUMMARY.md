@@ -7,6 +7,7 @@
 * [Vision](projet/projet.md)
 * [Équipe](projet/equipe.md)
 * [Roadmap et jalons](projet/roadmap.md)
+* [Tableau d'avancement](projet/tableau-livrables.md)
 
 ## Veille
 
@@ -229,6 +230,7 @@
 ## Protection
 
 * [Tableau de bord](protection/protection.md)
+* [Plan de protection](protection/plan-protection-techno.md)
 * [Licences](protection/licences.md)
 * [Marque et antériorité](protection/marque-et-anteriorite.md)
 * [Propriété intellectuelle](protection/propriete-intellectuelle.md)
@@ -257,6 +259,7 @@
 
 * [Suivi du projet](suivi/suivi/README.md)
   * [Modèle de RDV](suivi/suivi/modele-rdv.md)
+* [RDV du 15/12/2026](suivi/2026-12-15.md)
 * [RDV du 10/12/2026](suivi/2026-12-10.md)
 * [Réunion d'équipe du 09/12/2026](suivi/2026-12-09-equipe.md)
 * [RDV du 19/11/2026](suivi/2026-11-19.md)
