@@ -2,7 +2,20 @@
 
 > ⚠️ Page recopiée automatiquement depuis [jabfy-tts/docs/interfaces.md](https://github.com/jabfy-corp/jabfy-tts/blob/main/docs/interfaces.md). Toute modification faite ici sera écrasée : modifiez le repo d'origine.
 
-jabfy-tts est une bibliothèque : son interface est son API publique Rust, ré-exportée depuis `src/lib.rs`. Toutes les API fallibles renvoient `Result<_, Box<dyn std::error::Error>>`.
+## Service HTTP pour les réponses de Core
+
+Installer Rust et espeak-ng, puis définir `JABFY_TTS_ASSETS` vers un dossier contenant `model.onnx`, `tokenizer.json` et `ff_siwis.bin`. Depuis le dépôt, lancer `cargo run --bin jabfy-tts-server`. Le serveur charge Kokoro une fois et écoute par défaut sur `127.0.0.1:8091`.
+
+```sh
+curl -f http://127.0.0.1:8091/health
+curl -f -H 'Content-Type: text/plain; charset=utf-8' --data 'La lampe du salon est allumée.' http://127.0.0.1:8091/speech -o reponse.wav
+```
+
+Core envoie la réponse complète en UTF-8 (8 192 octets maximum). Le serveur renvoie un WAV PCM mono à 24 kHz avec la voix française Siwis. Le client Desktop ou le simulateur assure la lecture.
+
+## Bibliothèque Rust
+
+La crate ré-exporte son API publique depuis `src/lib.rs`. Toutes les API fallibles renvoient `Result<_, Box<dyn std::error::Error>>`.
 
 ## `JabfyTts`
 
